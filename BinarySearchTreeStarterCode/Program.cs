@@ -1,12 +1,13 @@
-﻿using System;
+using System;
+using System.Text;
 
 namespace Binary_Search_Tree
 {
     class Node
     {
         private int _data;
-        private Node _left;    //Less Than Link
-        private Node _right;   //Greater Than Link
+        private Node _left;
+        private Node _right;
 
         public Node(int value)
         {
@@ -34,6 +35,7 @@ namespace Binary_Search_Tree
         }
     }
 
+
     class BinarySearchTree
     {
         private Node _root;
@@ -45,50 +47,106 @@ namespace Binary_Search_Tree
             _count = 0;
         }
 
-        //Add a node to the tree with value as its Data
         public void addLeaf(int value)
         {
-            //Is tree empty?
-            if (_count == 0)        //yes
+
+            if (_count == 0)
             {
                 Node current = new Node(value);
                 _root = current;
             }
             else
             {
-                insertLeaf(_root, value);  //no
+                insertLeaf(_root, value);
             }
             _count++;
         }
 
-        //Recursive routine to find location to add new node
         private void insertLeaf(Node current, int value)
         {
 
             if (value < current.Data)
             {
-                if (current.Left == null)  //Are we a leaf node?
+                if (current.Left == null)
                 {
-                    current.Left = new Node(value);  //Yes
+                    current.Left = new Node(value);
                 }
                 else
                 {
-                    insertLeaf(current.Left, value);  //No
+                    insertLeaf(current.Left, value);
                 }
             }
             if (value > current.Data)
             {
-                if (current.Right == null)   //Are we a leaf node? 
+                if (current.Right == null)
                 {
-                    current.Right = new Node(value);  //Yes
+                    current.Right = new Node(value);
                 }
                 else
                 {
-                    insertLeaf(current.Right, value);  //No
+                    insertLeaf(current.Right, value);
                 }
             }
         }
+
+        public void printTreeOrder()
+        {
+            if (_count == 0)
+            {
+                Console.WriteLine("Empty Tree");
+            }
+            else
+            {
+                printLeaf(_root);
+            }
+        }
+
+        private void printLeaf(Node current)
+        {
+            if (current.Right != null)
+            {
+                printLeaf(current.Left);
+            }
+
+            Console.WriteLine(current.Data);
+
+            if (current.Left != null)
+            {
+                printLeaf(current.Right);
+            }
+        }
+
+
+
+        public bool doesExist(int value)
+        {
+            if (count == 0) return false;
+
+            return (doesValueExist(_root, value));
+        }
+
+        private bool doesValueExist(Node current, int value)
+        {
+            bool rv = false;
+
+            if (current.Data == value)
+            {
+                rv = true;
+            }
+            else if ((value < current.Data) && (current.Left != null))
+            {
+                rv = doesValueExist(current.Left, value);
+            }
+            else
+            {
+                rv = doesValueExist(current.Right, value);
+            }
+
+            return rv;
+        }
+
     }
+
 
     class Program
     {
@@ -102,7 +160,23 @@ namespace Binary_Search_Tree
                 int intTemp = Convert.ToInt32(Console.ReadLine());
                 if (intTemp < 0) break;
                 tree.addLeaf(intTemp);
+                Console.WriteLine("Tree in Order");
+                tree.printTreeOrder();
             }
+            Console.WriteLine("Tree by Level");
+            tree.printTreeLevel();
+
+            while (true)
+            {
+                Console.Write("Input data element to search for (-1 to exit): ");
+                int intTemp = Convert.ToInt32(Console.ReadLine());
+                if (intTemp < 0) break;
+                Console.WriteLine("{0} found? {1}", intTemp, tree.doesExist(intTemp));
+            }
+
+            Console.WriteLine("Hit 'Enter' to exit");
+            Console.ReadLine();
         }
     }
-}
+}﻿
+
