@@ -99,20 +99,21 @@ namespace Binary_Search_Tree
             {
                 printLeaf(_root);
             }
+            Console.WriteLine();
         }
 
         private void printLeaf(Node current)
         {
             if (current.Right != null)
             {
-                printLeaf(current.Left);
+                printLeaf(current.Right);
             }
 
-            Console.WriteLine(current.Data);
+            Console.Write("{0} ",current.Data);
 
             if (current.Left != null)
             {
-                printLeaf(current.Right);
+                printLeaf(current.Left);
             }
         }
 
@@ -120,7 +121,7 @@ namespace Binary_Search_Tree
 
         public bool doesExist(int value)
         {
-            if (count == 0) return false;
+            if (_count == 0) return false;
 
             return (doesValueExist(_root, value));
         }
@@ -141,7 +142,6 @@ namespace Binary_Search_Tree
             {
                 rv = doesValueExist(current.Right, value);
             }
-
             return rv;
         }
 
@@ -160,11 +160,9 @@ namespace Binary_Search_Tree
                 int intTemp = Convert.ToInt32(Console.ReadLine());
                 if (intTemp < 0) break;
                 tree.addLeaf(intTemp);
-                Console.WriteLine("Tree in Order");
+                Console.WriteLine("Tree in Ascending Order");
                 tree.printTreeOrder();
             }
-            Console.WriteLine("Tree by Level");
-            tree.printTreeLevel();
 
             while (true)
             {
